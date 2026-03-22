@@ -9,221 +9,201 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const Color primaryColor = Color(0xFF646BEE);
     return MaterialApp(
       title: 'Flutter UI Lab',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: primaryColor),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF5E65EF)),
         useMaterial3: true,
       ),
       home: Scaffold(
-        backgroundColor: Colors.white, 
+        backgroundColor: const Color(0xFFF6F6F6),
         appBar: AppBar(
-          leading: IconButton(
-            icon: const Icon(Icons.arrow_back, color: Colors.white),
-            onPressed: () {},
-          ),
-          title: const Text(
-            'Profile Card',
-            style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
-          ),
-          centerTitle: false,
-          backgroundColor: primaryColor,
+          backgroundColor: const Color(0xFF5E65EF),
           elevation: 0,
-        ),
-        body: const Center(
-          child: Padding(
-            padding: EdgeInsets.all(16.0),
-            child: ProfileCardWidget(),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class ProfileCardWidget extends StatelessWidget {
-  const ProfileCardWidget({super.key});
-
-  // Reusable colors based on the image
-  final Color primaryColor = const Color(0xFF646BEE);
-  final Color cardBgColor = const Color(0xFFDDE4FF);
-  final Color cardBorderColor = const Color(0xFFB5C0FF);
-  final Color textColorDark = const Color(0xFF1A1A24);
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        // 1. Main Profile Card (Light Purple Container)
-        Container(
-          padding: const EdgeInsets.all(24.0),
-          decoration: BoxDecoration(
-            color: cardBgColor,
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: cardBorderColor, width: 1.5),
-          ),
-          child: Column(
+          title: Row(
             children: [
-              // Avatar
-              CircleAvatar(
-                radius: 45,
-                backgroundColor: primaryColor,
-                child: const Text(
-                  'D',
-                  style: TextStyle(
-                    fontSize: 36,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              
-              // Name
-              Text(
-                'LOU Chumdararith',
+              Icon(Icons.shopping_cart_outlined, color: Colors.white.withOpacity(0.8)),
+              const SizedBox(width: 12),
+              const Text(
+                'Shop',
                 style: TextStyle(
-                  fontSize: 26,
                   fontWeight: FontWeight.bold,
-                  color: textColorDark,
-                ),
-              ),
-              const SizedBox(height: 4),
-              
-              // Major
-              Text(
-                'Software Engineering',
-                style: TextStyle(
-                  fontSize: 16,
-                  color: primaryColor,
-                  fontWeight: FontWeight.w500,
-                ),
-              ),
-              const SizedBox(height: 24),
-
-              // White Stats Box
-              Container(
-                padding: const EdgeInsets.symmetric(vertical: 16),
-                decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    const StatColumn(count: '8', label: 'COURSES'),
-                    // Vertical Divider
-                    Container(width: 1, height: 35, color: Colors.grey.shade300),
-                    const StatColumn(count: '5', label: 'GPA'),
-                    // Vertical Divider
-                    Container(width: 1, height: 35, color: Colors.grey.shade300),
-                    const StatColumn(count: '64', label: 'CREDITS'),
-                  ],
+                  fontSize: 22,
                 ),
               ),
             ],
           ),
         ),
-        
-        const SizedBox(height: 24),
-
-        // 2. Action Buttons Row
-        Row(
-          children: [
-            // Follow Button (Filled)
-            Expanded(
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: primaryColor,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  elevation: 0,
-                ),
-                onPressed: () {},
-                child: const Text(
-                  'Follow',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                ),
-              ),
+        body: ListView(
+          padding: const EdgeInsets.all(20.0),
+          children: const [
+            ProductCardWidget(
+              imageUrl: 'https://cdn-icons-png.flaticon.com/512/2058/2058142.png', 
+              name: 'Wireless Speaker',
+              description: 'Bluetooth 5.0',
+              priceWhole: '49',
+              priceFraction: '99',
+              topBackgroundColor: Color(0xFFF2B8B5),
             ),
-            const SizedBox(width: 16),
-            
-            // Message Button (Outlined)
-            Expanded(
-              child: OutlinedButton(
-                style: OutlinedButton.styleFrom(
-                  foregroundColor: primaryColor,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  side: BorderSide(color: primaryColor, width: 2),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
-                onPressed: () {},
-                child: const Text(
-                  'Message',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
-                ),
-              ),
+            SizedBox(height: 24),
+            ProductCardWidget(
+              imageUrl: 'https://cdn-icons-png.flaticon.com/512/2353/2353209.png', // Transparent headphones placeholder
+              name: 'Headphones Pro',
+              description: 'Noise Cancelling',
+              priceWhole: '89',
+              priceFraction: '99',
+              topBackgroundColor: Color(0xFFA6C4F4),
             ),
           ],
         ),
-        
-        const SizedBox(height: 24),
-
-        // 3. Bottom Text Link
-        TextButton(
-          onPressed: () {},
-          child: Text(
-            'View Full Profile',
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 16,
-              color: primaryColor,
-            ),
-          ),
-        ),
-      ],
+      ),
     );
   }
 }
 
-// Reusable stat column
-class StatColumn extends StatelessWidget {
-  final String count;
-  final String label;
+class ProductCardWidget extends StatelessWidget {
+  final String imageUrl;
+  final String name;
+  final String description;
+  final String priceWhole;
+  final String priceFraction;
+  final Color topBackgroundColor;
 
-  const StatColumn({super.key, required this.count, required this.label});
+  const ProductCardWidget({
+    super.key,
+    required this.imageUrl,
+    required this.name,
+    required this.description,
+    required this.priceWhole,
+    required this.priceFraction,
+    required this.topBackgroundColor,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Text(
-          count,
-          style: const TextStyle(
-            fontSize: 22,
-            fontWeight: FontWeight.w900,
-            color: Color(0xFF1A1A24),
+    return Card(
+      elevation: 3,
+      shadowColor: Colors.black12,
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            height: 160,
+            width: double.infinity,
+            color: topBackgroundColor,
+            child: Center(
+              child: Image.network(
+                imageUrl,
+                height: 90,
+                fit: BoxFit.contain,
+                errorBuilder: (context, error, stackTrace) => Icon(
+                  Icons.image_not_supported, 
+                  size: 50, 
+                  color: Colors.black.withOpacity(0.2)
+                ),
+              ),
+            ),
           ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 12,
-            color: Colors.grey,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 1,
+          
+          Container(
+            color: Colors.white,
+            padding: const EdgeInsets.all(20.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          name,
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w800,
+                            color: Color(0xFF333333),
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          description,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            color: Colors.grey,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    ),
+                    
+                    // Formatted Price ($ large, .99 small)
+                    RichText(
+                      text: TextSpan(
+                        style: const TextStyle(
+                          color: Color(0xFF389B5D), // Green price color
+                          fontWeight: FontWeight.bold,
+                        ),
+                        children: [
+                          TextSpan(
+                            text: '\$$priceWhole',
+                            style: const TextStyle(fontSize: 22),
+                          ),
+                          TextSpan(
+                            text: '.$priceFraction',
+                            style: const TextStyle(fontSize: 14),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                
+                SizedBox(
+                  width: double.infinity,
+                  height: 48,
+                  child: ElevatedButton(
+                    onPressed: () {},
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF5E65EF), 
+                      foregroundColor: Colors.white,
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.shopping_cart_outlined, 
+                          size: 18, 
+                          color: Colors.white.withOpacity(0.7)
+                        ),
+                        const SizedBox(width: 8),
+                        const Text(
+                          'Add to Cart',
+                          style: TextStyle(
+                            fontSize: 16, 
+                            fontWeight: FontWeight.bold
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
