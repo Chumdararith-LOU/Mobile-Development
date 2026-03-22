@@ -10,7 +10,6 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const Color primaryColor = Color(0xFF646BEE);
-
     return MaterialApp(
       title: 'Flutter UI Lab',
       debugShowCheckedModeBanner: false,
