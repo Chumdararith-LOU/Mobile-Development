@@ -7,13 +7,11 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
-      // LayoutBuilder reads parent width constraints [cite: 336]
       body: LayoutBuilder(
         builder: (context, constraints) {
-          final isWide = constraints.maxWidth >= 600; // Breakpoint logic [cite: 606]
+          final isWide = constraints.maxWidth >= 600; 
 
           if (isWide) {
-            // 2-column layout for wider screens
             return Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -28,7 +26,6 @@ class ProfileScreen extends StatelessWidget {
               ],
             );
           } else {
-            // 1-column layout for compact screens (< 600px)
             return SingleChildScrollView(
               child: Column(
                 children: [
@@ -43,7 +40,6 @@ class ProfileScreen extends StatelessWidget {
     );
   }
 
-  // --- UI Components ---
 
   Widget _buildProfileCard() {
     return Container(
@@ -65,7 +61,7 @@ class ProfileScreen extends StatelessWidget {
   Widget _buildActivityFeed() {
     return ListView.builder(
       shrinkWrap: true, 
-      physics: const NeverScrollableScrollPhysics(), // Prevents nested scroll conflicts [cite: 569]
+      physics: const NeverScrollableScrollPhysics(),
       itemCount: 15,
       itemBuilder: (context, index) {
         return ListTile(
