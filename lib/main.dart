@@ -9,7 +9,7 @@ void main() {
 }
 
 final router = GoRouter(
-  initialLocation: '/home/item/99', 
+  initialLocation: '/home', 
   routes: [
     GoRoute(
       path: '/home',
