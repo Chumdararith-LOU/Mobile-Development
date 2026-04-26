@@ -10,7 +10,7 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(title: const Text('Home - Catalog')),
       body: Center(
         child: ElevatedButton(
-          onPressed: () => context.go('/home/item/42'),
+          onPressed: () => context.push('/home/item/42'),
           child: const Text('View Product #42'),
         ),
       ),
